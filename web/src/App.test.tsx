@@ -135,15 +135,20 @@ test("the footer carries the copyright", async () => {
   expect(await screen.findByText(/© \d{4} Anushka Joshi/)).toBeInTheDocument();
 });
 
-test("the app links nowhere outside itself except calendar services", async () => {
+test("the app links only to calendar services and its own report pages", async () => {
   mockFetch({ "forecast/index.json": index, "forecast/indore.json": indore, "status.json": status });
   render(<App />);
   await screen.findByText("noon to 2 pm");
-  const external = [...document.querySelectorAll("a[href^='http']")]
-    .map((a) => a.getAttribute("href") ?? "")
-    .filter((h) => !/calendar\.google\.com|outlook\.live\.com/.test(h));
-  expect(external).toEqual([]);
-  expect(document.body.innerHTML).not.toMatch(/github|huggingface/i);
+  const links = [...document.querySelectorAll("a[href^='http']")].map((a) => a.getAttribute("href") ?? "");
+  const report = links.filter((h) => h.startsWith("https://anushkajoshii.github.io/breathe-check/findings/"));
+  const other = links.filter(
+    (h) =>
+      !/calendar\.google\.com|outlook\.live\.com/.test(h) &&
+      !h.startsWith("https://anushkajoshii.github.io/breathe-check/"),
+  );
+  expect(report).toHaveLength(3); // one per findings card
+  expect(other).toEqual([]); // nothing to the code repo or the dataset
+  expect(document.body.innerHTML).not.toMatch(/github\.com|huggingface/i);
 });
 
 /** A fetch whose answers can be slow or never come, and which stops when cancelled. */

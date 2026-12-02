@@ -274,7 +274,8 @@ strong { font-weight: 650; }
   background: var(--brand-soft); color: var(--brand); margin-bottom: 10px;
 }
 .step p, .finding p { font-size: 0.92rem; margin-bottom: 0; }
-.finding { display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+.finding { display: flex; flex-direction: column; gap: 6px; color: var(--text); text-decoration: none; transition: transform 0.12s, border-color 0.12s; }
+.finding:hover { transform: translateY(-2px); border-color: var(--brand); }
 .read-more { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-weight: 650; font-size: 0.9rem; }
 
 /* ---------- Loading and errors ---------- */
@@ -283,7 +284,7 @@ strong { font-weight: 650; }
   background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
 }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } html { scroll-behavior: auto; } .finding:hover { transform: none; } }
 .error { border-color: var(--critical); }
 
 /* ---------- Footer ---------- */
