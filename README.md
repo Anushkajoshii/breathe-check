@@ -18,7 +18,7 @@ Three questions, answered with government air-quality readings, weather records 
 
 ## For recruiters: what this project shows
 
-An end-to-end data product, built solo: from messy government sensor data to a causal analysis, a calibrated forecast, and an app people use every evening. Everything below runs live and is tested.
+An end-to-end data product, built solo: from messy government sensor data to a causal analysis, a calibrated forecast, and an app you can check every evening. Everything below runs live and is tested.
 
 | Skill | Where to see it |
 |---|---|
@@ -30,7 +30,7 @@ An end-to-end data product, built solo: from messy government sensor data to a c
 | **Product and frontend** | React + TypeScript app on Vercel with a hand-built accessible SVG chart, light and dark themes, and calendar feeds for Google, Outlook and Apple ([`web/`](web)) |
 | **Communication** | Five plain-language reports, six decision records, and a published report site ([site](https://anushkajoshii.github.io/breathe-check/)) |
 
-**Numbers worth asking about:** 225 stations · 20 cities · 1.2M readings cleaned · 121 Python + 13 web tests · forecast miss of 12 µg/m³ per hour · an 80% range that holds 80% of the time · ₹0 running cost.
+**Numbers worth asking about:** 225 stations · 20 cities · 1.2M readings cleaned · 121 Python + 15 web tests · forecast miss of 12 µg/m³ per hour · an 80% range that holds 80% of the time · ₹0 running cost.
 
 ## What we found
 
@@ -113,7 +113,7 @@ You can skip collecting data and use the public dataset: `uv run python -m breat
 
 ## Quality checks
 
-- **121 Python tests and 13 web tests run on every pull request.** Many of them run the real code on made-up data with a known answer. For example:
+- **121 Python tests (106 test functions, some run with several inputs) and 15 web tests run on every pull request.** Many of them run the real code on made-up data with a known answer. For example:
   - cleaning rules that must catch exactly the bad readings planted in fake data
   - a hidden 30% "policy" cut the weather-adjusted series has to find
   - a regional bad spell that must fool the naive GRAP estimate but not the comparison
