@@ -214,3 +214,10 @@ test("a request that hangs shows Try again, and trying again works", async () =>
   expect(await screen.findByText("noon to 2 pm")).toBeInTheDocument();
   setRequestTimeout(10_000);
 });
+
+test("the forecast's main limit is stated in the app", async () => {
+  mockFetch({ "forecast/index.json": index, "forecast/indore.json": indore, "status.json": status });
+  render(<App />);
+  await screen.findByText("noon to 2 pm");
+  expect(screen.getAllByText(/Tested against real past weather, not past forecasts/i).length).toBeGreaterThan(0);
+});

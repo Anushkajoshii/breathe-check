@@ -35,7 +35,7 @@ const FINDINGS = [
   {
     href: `${REPORT}findings/05-run-window/`,
     title: "How good is the forecast?",
-    text: "On months it never saw, it beat simple rules of thumb and its range held the real value 80% of the time.",
+    text: "On months it never saw, it beat simple rules of thumb and its range held the real value 80% of the time. It was tested against real past weather, not past forecasts, so real errors will be a little larger.",
   },
 ];
 
