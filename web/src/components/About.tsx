@@ -1,4 +1,7 @@
-import { IconChart, IconRefresh, IconSatellite } from "./Icons";
+import { IconArrow, IconChart, IconRefresh, IconSatellite } from "./Icons";
+
+/** The full write-ups, published as a report site. */
+export const REPORT = "https://anushkajoshii.github.io/breathe-check/";
 
 const STEPS = [
   {
@@ -20,14 +23,17 @@ const STEPS = [
 
 const FINDINGS = [
   {
+    href: `${REPORT}findings/03-did-grap-work/`,
     title: "Did Delhi's GRAP rules work?",
     text: "Once weather and the region are taken out, we can't find a first-week cut from the strictest stages.",
   },
   {
+    href: `${REPORT}findings/04-indore/`,
     title: "Is India's cleanest city's air clean?",
     text: "Indore is the cleanest of its neighbours, but sits right at India's yearly limit and 8× the WHO guideline.",
   },
   {
+    href: `${REPORT}findings/05-run-window/`,
     title: "How good is the forecast?",
     text: "On months it never saw, it beat simple rules of thumb and its range held the real value 80% of the time.",
   },
@@ -57,10 +63,13 @@ export function About() {
         </h2>
         <div className="findings">
           {FINDINGS.map((f) => (
-            <div className="finding" key={f.title}>
+            <a className="finding" href={f.href} key={f.title} target="_blank" rel="noreferrer">
               <h3>{f.title}</h3>
               <p className="muted">{f.text}</p>
-            </div>
+              <span className="read-more">
+                Read the full analysis <IconArrow size={16} />
+              </span>
+            </a>
           ))}
         </div>
       </section>
