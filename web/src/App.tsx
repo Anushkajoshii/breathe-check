@@ -48,9 +48,12 @@ export default function App() {
   const [city, setCity] = useState<string | null>(null);
   const [forecast, setForecast] = useState<Forecast | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0); // bumped by "Try again"
 
   useEffect(() => {
+    if (index) return;
     const ctl = new AbortController();
+    setError(null);
     loadIndex(ctl.signal)
       .then((idx) => {
         setIndex(idx);
@@ -60,17 +63,23 @@ export default function App() {
       .catch((e) => !ctl.signal.aborted && setError(String(e.message ?? e)));
     loadStatus(ctl.signal).then(setStatus).catch(() => undefined);
     return () => ctl.abort();
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     if (!city) return;
     const ctl = new AbortController();
     setForecast(null);
+    setError(null);
     loadForecast(city, ctl.signal)
-      .then(setForecast)
+      .then((f) => {
+        // Only show an answer for the city that's selected right now
+        if (!ctl.signal.aborted && f.city === city) setForecast(f);
+      })
       .catch((e) => !ctl.signal.aborted && setError(String(e.message ?? e)));
     return () => ctl.abort();
-  }, [city]);
+  }, [city, attempt]);
+
+  const retry = () => setAttempt((n) => n + 1);
 
   const choose = (slug: string) => {
     setError(null);
@@ -88,7 +97,10 @@ export default function App() {
             <p>
               <strong>Couldn't load the forecast.</strong> {error}
             </p>
-            <p className="muted small">Check your connection and reload. New forecasts arrive every evening at 7 pm.</p>
+            <p className="muted small">Check your connection, then try again.</p>
+            <button type="button" className="button" onClick={retry}>
+              Try again
+            </button>
           </section>
         )}
         {!error && !forecast && <Skeleton />}

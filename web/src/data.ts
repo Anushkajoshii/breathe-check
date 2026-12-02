@@ -58,12 +58,43 @@ export interface Status {
   data_up_to: Record<string, string>;
 }
 
+/** How long to wait for one file before giving up and offering a retry. */
+let requestTimeoutMs = 10_000;
+export function setRequestTimeout(ms: number) {
+  requestTimeoutMs = ms; // tests use a shorter wait
+}
+
+export class TimeoutError extends Error {
+  constructor() {
+    super("The forecast took too long to arrive.");
+    this.name = "TimeoutError";
+  }
+}
+
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   // A cache-busting query keeps phones from showing yesterday's file.
   const day = new Date().toISOString().slice(0, 13);
-  const res = await fetch(`${DATA_BASE}/${path}?v=${day}`, { signal });
-  if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
-  return (await res.json()) as T;
+  // Our own controller lets us give up after a timeout, and also stops if the
+  // caller cancels (for example when the city changes mid-request).
+  const ctl = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    ctl.abort();
+  }, requestTimeoutMs);
+  const forward = () => ctl.abort();
+  signal?.addEventListener("abort", forward);
+  try {
+    const res = await fetch(`${DATA_BASE}/${path}?v=${day}`, { signal: ctl.signal });
+    if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
+    return (await res.json()) as T;
+  } catch (e) {
+    if (timedOut) throw new TimeoutError();
+    throw e;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", forward);
+  }
 }
 
 export const loadIndex = (signal?: AbortSignal) => getJson<Index>("forecast/index.json", signal);
