@@ -136,6 +136,9 @@ export function HourlyChart({ f }: { f: Forecast }) {
           </div>
         )}
       </div>
+      <p className="muted small forecast-note">
+        Tested against real past weather, not past forecasts, so real errors will be a little larger.
+      </p>
       <details className="table-view">
         <summary>Show as a table</summary>
         <table>

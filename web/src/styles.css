@@ -303,3 +303,4 @@ strong { font-weight: 650; }
 /* in-page links land a little below the top edge */
 html { scroll-behavior: smooth; }
 .anchor { position: relative; top: -12px; }
+.forecast-note { margin: 10px 0 0; }
