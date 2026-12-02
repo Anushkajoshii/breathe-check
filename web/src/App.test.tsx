@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import App from "./App";
-import type { Forecast, Index, Status } from "./data";
+import { type Forecast, type Index, type Status, setRequestTimeout } from "./data";
 
 const hours = Array.from({ length: 24 }, (_, h) => ({
   hour: h,
@@ -144,4 +144,68 @@ test("the app links nowhere outside itself except calendar services", async () =
     .filter((h) => !/calendar\.google\.com|outlook\.live\.com/.test(h));
   expect(external).toEqual([]);
   expect(document.body.innerHTML).not.toMatch(/github|huggingface/i);
+});
+
+/** A fetch whose answers can be slow or never come, and which stops when cancelled. */
+function controllableFetch(files: Record<string, unknown>, delays: Record<string, number | "never">) {
+  globalThis.fetch = vi.fn((url: string | URL | Request, init?: RequestInit) => {
+    const path = String(url).replace(/^.*\/data\//, "").split("?")[0];
+    return new Promise<Response>((resolve, reject) => {
+      const signal = init?.signal;
+      signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+      const delay = delays[path] ?? 0;
+      if (delay === "never") return;
+      setTimeout(() => {
+        const body = files[path];
+        resolve(body ? new Response(JSON.stringify(body)) : new Response("missing", { status: 404 }));
+      }, delay);
+    });
+  }) as typeof fetch;
+}
+
+const kolkata: Forecast = {
+  ...indore,
+  city: "kolkata",
+  name: "Kolkata",
+  best_window: { start: 15, end: 17, pm25: 40, category: "Satisfactory", advice: "Fine for most people." },
+};
+const indexWithKolkata: Index = {
+  ...index,
+  cities: [...index.cities, { city: "kolkata", name: "Kolkata", state: "West Bengal", best_window: kolkata.best_window }],
+};
+
+test("switching city twice quickly ends with the second city shown", async () => {
+  controllableFetch(
+    {
+      "forecast/index.json": indexWithKolkata,
+      "forecast/indore.json": indore,
+      "forecast/delhi.json": delhi,
+      "forecast/kolkata.json": kolkata,
+      "status.json": status,
+    },
+    { "forecast/delhi.json": 150 }, // Delhi answers late, after Kolkata
+  );
+  render(<App />);
+  await screen.findByText("noon to 2 pm");
+  const picker = screen.getByRole("combobox");
+  fireEvent.change(picker, { target: { value: "delhi" } });
+  fireEvent.change(picker, { target: { value: "kolkata" } });
+  expect(await screen.findByText("3 pm to 5 pm")).toBeInTheDocument();
+  await new Promise((r) => setTimeout(r, 250)); // let Delhi's late answer arrive
+  expect(screen.getByText("3 pm to 5 pm")).toBeInTheDocument();
+  expect(screen.getByRole("combobox")).toHaveValue("kolkata");
+  expect(screen.queryByText("Likely")).not.toBeInTheDocument(); // Delhi's smoke card never showed
+});
+
+test("a request that hangs shows Try again, and trying again works", async () => {
+  setRequestTimeout(80);
+  const files = { "forecast/index.json": index, "forecast/indore.json": indore, "status.json": status };
+  controllableFetch(files, { "forecast/indore.json": "never" });
+  render(<App />);
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent("took too long");
+  controllableFetch(files, {}); // the connection recovers
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(await screen.findByText("noon to 2 pm")).toBeInTheDocument();
+  setRequestTimeout(10_000);
 });
