@@ -38,7 +38,7 @@ export function Footer({ forecast, status }: { forecast: Forecast | null; status
           </p>
         </div>
       </div>
-      <p className="copyright">© {year} Anushka Joshi. All rights reserved.</p>
+      <p className="copyright">© {year} Anushka Joshi · MIT licence</p>
     </footer>
   );
 }

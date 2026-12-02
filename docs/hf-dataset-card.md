@@ -1,7 +1,5 @@
 ---
-license: other
-license_name: all-rights-reserved
-license_link: https://github.com/Anushkajoshii/breathe-check/blob/main/LICENSE
+license: mit
 pretty_name: Breathe Check - India air quality, weather and crop fires
 language:
   - en
@@ -61,6 +59,6 @@ GROUP BY ALL ORDER BY month;
 
 ## Use of this dataset
 
-The cleaned tables, weather-adjusted series, forecasts and calendar feeds are © 2026 Anushka Joshi. All rights reserved. They're public so the Breathe Check app and its calendars can read them. Reusing or redistributing them needs written permission. The underlying raw readings keep their original providers' terms.
+The cleaned tables, weather-adjusted series, forecasts and calendar feeds are © 2026 Anushka Joshi and released under the MIT licence, like the code. The underlying raw readings keep their original providers' terms.
 
 Full details: [data card](https://github.com/Anushkajoshii/breathe-check/blob/main/docs/data-card.md).

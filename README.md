@@ -133,7 +133,7 @@ You can skip collecting data and use the public dataset: `uv run python -m breat
 
 ## Licence
 
-© 2026 Anushka Joshi. All rights reserved. The code is public so it can be read and reviewed; it isn't open source. Copying, reusing or redistributing any part of it, including the analysis, charts and models, needs written permission. See [LICENSE](LICENSE).
+MIT © 2026 Anushka Joshi. See [LICENSE](LICENSE). The data keeps its own licences, listed in the [data card](docs/data-card.md).
 
 The underlying data keeps its providers' terms: CPCB and state pollution control boards (via OpenAQ), Open-Meteo (CC BY 4.0, from Copernicus ERA5), and NASA FIRMS. See the [data card](docs/data-card.md).
 
