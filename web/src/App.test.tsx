@@ -221,3 +221,19 @@ test("the forecast's main limit is stated in the app", async () => {
   await screen.findByText("noon to 2 pm");
   expect(screen.getAllByText(/Tested against real past weather, not past forecasts/i).length).toBeGreaterThan(0);
 });
+
+test("after midnight the card says Today, before midnight Tomorrow", async () => {
+  const forToday = { ...indore, for_date: "2026-12-03" };
+  mockFetch({ "forecast/index.json": index, "forecast/indore.json": forToday, "status.json": status });
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-02T19:00:00Z")); // 00:30 IST, 3 December
+  const { unmount } = render(<App />);
+  expect(await screen.findByText(/Today in Indore/)).toBeInTheDocument();
+  expect(screen.getByText(/Today, hour by hour/)).toBeInTheDocument();
+  unmount();
+
+  vi.setSystemTime(new Date("2026-12-02T14:00:00Z")); // 7:30 pm IST, 2 December
+  render(<App />);
+  expect(await screen.findByText(/Tomorrow in Indore/)).toBeInTheDocument();
+  vi.useRealTimers();
+});

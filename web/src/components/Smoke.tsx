@@ -1,17 +1,21 @@
 import type { Forecast } from "../data";
+import { dayLabel, relativeDay } from "../format";
 import { IconFlame } from "./Icons";
 
 export function Smoke({ f }: { f: Forecast }) {
   const s = f.smoke;
   if (!s) return null;
   const likely = s.level === "Likely";
+  const when = relativeDay(f.for_date);
   return (
     <section className={`card smoke ${likely ? "smoke-likely" : ""}`} aria-labelledby="smoke-title">
       <div className="card-head">
         <span className="card-icon">
           <IconFlame />
         </span>
-        <h3 id="smoke-title">Crop-fire smoke tomorrow</h3>
+        <h3 id="smoke-title">
+          Crop-fire smoke {when ? when.toLowerCase() : `on ${dayLabel(f.for_date)}`}
+        </h3>
       </div>
       <p className="big-number">{s.level}</p>
       <p className="lead-line">{s.why}</p>

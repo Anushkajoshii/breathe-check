@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import type { Forecast, Hour } from "../data";
-import { hourLabel, INDIA_DAILY } from "../format";
+import { dayLabel, hourLabel, INDIA_DAILY, relativeDay } from "../format";
 import { IconChart } from "./Icons";
 import { LevelBadge } from "./LevelBadge";
 
@@ -13,7 +13,7 @@ function chartHeight(): number {
 }
 
 /**
- * Tomorrow hour by hour: the middle forecast as a line, the low-high range as a band,
+ * The forecast day, hour by hour: the middle forecast as a line, the low-high range as a band,
  * the best window shaded. Hover or tab through the hours for exact numbers; a table
  * with the same numbers sits underneath for screen readers and anyone who prefers it.
  */
@@ -42,7 +42,7 @@ export function HourlyChart({ f }: { f: Forecast }) {
         <span className="card-icon">
           <IconChart />
         </span>
-        <h3 id={titleId}>Tomorrow, hour by hour</h3>
+        <h3 id={titleId}>{relativeDay(f.for_date) ?? dayLabel(f.for_date)}, hour by hour</h3>
       </div>
       <ul className="legend" aria-label="Chart key">
         <li>

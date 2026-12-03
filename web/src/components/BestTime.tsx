@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Category, Forecast } from "../data";
-import { dayLabel, hourLabel, levelOf, windowLabel } from "../format";
+import { dayLabel, hourLabel, levelOf, relativeDay, windowLabel } from "../format";
 import { IconClock, IconLungs, IconTrendUp } from "./Icons";
 import { LevelBadge } from "./LevelBadge";
 
@@ -8,16 +8,17 @@ const HEADLINE: Record<string, string> = {
   good: "A good window to head out",
   warning: "Okay for most, keep it short if you're sensitive",
   serious: "Choose indoor exercise if you can",
-  critical: "Best to stay indoors tomorrow",
+  critical: "Best to stay indoors",
 };
 
 export function BestTime({ f }: { f: Forecast }) {
   const best = f.best_window;
+  const when = relativeDay(f.for_date);
   if (!best) {
     return (
       <section className="card hero">
-        <p className="eyebrow">Tomorrow in {f.name}</p>
-        <p>There isn't enough forecast data for {f.name} tomorrow yet. Check back after 7 pm.</p>
+        <p className="eyebrow">{when ?? dayLabel(f.for_date)} in {f.name}</p>
+        <p>There isn't enough forecast data for {f.name} yet. Check back after 7 pm.</p>
       </section>
     );
   }
@@ -26,7 +27,7 @@ export function BestTime({ f }: { f: Forecast }) {
   return (
     <section className={`card hero hero-${level}`} aria-labelledby="best-title">
       <p className="eyebrow">
-        Tomorrow in {f.name} · {dayLabel(f.for_date)}
+        {when ? `${when} in ${f.name}` : `Latest forecast for ${f.name}`} · {dayLabel(f.for_date)}
       </p>
       <p className="hero-kicker">Best time to be outside</p>
       <h2 id="best-title" className="hero-time">

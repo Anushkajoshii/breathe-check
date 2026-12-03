@@ -54,3 +54,24 @@ export function ago(iso: string, now: Date = new Date()): string {
 
 export const WHO_DAILY = 15;
 export const INDIA_DAILY = 60;
+
+const IST_OFFSET_MS = 330 * 60 * 1000; // India is UTC+5:30 all year
+
+/** Today's date in India, as "2026-12-03", whatever time zone the device is in. */
+export function istToday(now: Date = new Date()): string {
+  return new Date(now.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/**
+ * How to refer to a forecast's day, from India's clock: "Today" after midnight
+ * (until the 7 pm run makes the next day's forecast), "Tomorrow" before then,
+ * otherwise null, meaning the forecast is older and should be shown by its date.
+ */
+export function relativeDay(isoDate: string, now: Date = new Date()): "Today" | "Tomorrow" | null {
+  const today = istToday(now);
+  if (isoDate === today) return "Today";
+  const next = new Date(`${today}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  if (isoDate === next.toISOString().slice(0, 10)) return "Tomorrow";
+  return null;
+}
