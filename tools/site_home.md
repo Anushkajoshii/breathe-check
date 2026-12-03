@@ -8,7 +8,7 @@ Three questions, answered with government air-quality readings, weather records 
 2. **Indore keeps winning "India's cleanest city". Is its air clean too?**
 3. **When is the safest time to run outside tomorrow?**
 
-[Open the app](https://breathecheck-aj.vercel.app){ .md-button .md-button--primary } [Add the run-window calendar](about/calendar.md){ .md-button } [Get the data](https://huggingface.co/datasets/Anushkajoshii/breathe-check-data){ .md-button }
+[Open the app](https://breathecheck-aj.vercel.app){ .md-button .md-button--primary } [Add the run-window calendar](about/calendar.md){ .md-button } [Get the data](https://huggingface.co/datasets/Anushkajoshii/breathe-check-data){ .md-button } [Read the article](https://medium.com/@anushkaj0shi/i-tried-to-check-whether-delhis-smog-rules-work-the-weather-kept-getting-in-the-way-47083086e033){ .md-button }
 
 ## The short answers
 

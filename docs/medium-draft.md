@@ -1,6 +1,6 @@
 # Draft: "I tried to check whether Delhi's smog rules work. The weather kept getting in the way."
 
-*A draft for Medium. Edit freely before publishing. Numbers are from the project as of November 2026; check the [report site](https://anushkajoshii.github.io/breathe-check/) for the latest.*
+*Published on Medium on 3 December 2026: [read it there](https://medium.com/@anushkaj0shi/i-tried-to-check-whether-delhis-smog-rules-work-the-weather-kept-getting-in-the-way-47083086e033). This file is the source text.*
 
 ---
 

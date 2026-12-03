@@ -6,7 +6,7 @@
 [![Daily update](https://github.com/Anushkajoshii/breathe-check/actions/workflows/daily.yml/badge.svg)](https://github.com/Anushkajoshii/breathe-check/actions/workflows/daily.yml)
 [![Report site](https://github.com/Anushkajoshii/breathe-check/actions/workflows/site.yml/badge.svg)](https://anushkajoshii.github.io/breathe-check/)
 
-**[Live app](https://breathecheck-aj.vercel.app)** · **[Full report](https://anushkajoshii.github.io/breathe-check/)** · **[Dataset](https://huggingface.co/datasets/Anushkajoshii/breathe-check-data)** · **[Design decisions](docs/adr)**
+**[Live app](https://breathecheck-aj.vercel.app)** · **[Full report](https://anushkajoshii.github.io/breathe-check/)** · **[Article on Medium](https://medium.com/@anushkaj0shi/i-tried-to-check-whether-delhis-smog-rules-work-the-weather-kept-getting-in-the-way-47083086e033)** · **[Dataset](https://huggingface.co/datasets/Anushkajoshii/breathe-check-data)** · **[Design decisions](docs/adr)**
 
 Three questions, answered with government air-quality readings, weather records and satellite fire counts for 20 Indian cities:
 
@@ -52,6 +52,7 @@ Along the way:
 - **[The app](https://breathecheck-aj.vercel.app):** for each of 20 cities, tomorrow's best 2 hours to be outside, an hour-by-hour forecast with a range, the last 24 hours as cigarettes, and a crop-fire smoke check for Delhi-NCR.
 - **[The calendar](docs/calendar.md):** add one link to Google Calendar, Outlook or Apple Calendar, and tomorrow's best window appears in your calendar every evening. For example: `https://breathecheck-aj.vercel.app/calendar/indore.ics`
 - **[The report site](https://anushkajoshii.github.io/breathe-check/):** all five write-ups, the methods and every chart.
+- **[The article](https://medium.com/@anushkaj0shi/i-tried-to-check-whether-delhis-smog-rules-work-the-weather-kept-getting-in-the-way-47083086e033):** the story behind the project in plain words: the GRAP trap, Indore's air, and what broke along the way.
 - **[The dataset](https://huggingface.co/datasets/Anushkajoshii/breathe-check-data):** raw and cleaned PM2.5, weather and fires since 2018, plus the daily forecasts, as Parquet and JSON. Updated every evening.
 
 ## How it works
