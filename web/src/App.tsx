@@ -34,10 +34,10 @@ function rememberCity(slug: string) {
 
 function Skeleton() {
   return (
-    <div aria-busy="true" aria-label="Loading tomorrow's forecast">
+    <div aria-busy="true" aria-label="Loading the forecast">
       <div className="card skeleton" style={{ height: 300 }} />
       <div className="card skeleton" style={{ height: 320 }} />
-      <p className="muted small center">Loading tomorrow's forecast…</p>
+      <p className="muted small center">Loading the forecast…</p>
     </div>
   );
 }

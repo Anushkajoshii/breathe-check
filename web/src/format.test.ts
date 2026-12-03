@@ -1,4 +1,4 @@
-import { ago, cigarettesText, hourLabel, levelOf, windowLabel } from "./format";
+import { ago, cigarettesText, hourLabel, istToday, levelOf, relativeDay, windowLabel } from "./format";
 import { niceTicks } from "./components/HourlyChart";
 
 test("hour labels read naturally", () => {
@@ -35,4 +35,22 @@ test("ago", () => {
 test("chart ticks stay readable", () => {
   expect(niceTicks(66)).toEqual([0, 25, 50]);
   expect(niceTicks(55)).toEqual([0, 10, 20, 30, 40, 50]);
+});
+
+test("days are judged by India's clock, not the device's", () => {
+  // 00:30 IST on 3 December is still 2 December in UTC
+  const justAfterMidnight = new Date("2026-12-02T19:00:00Z");
+  expect(istToday(justAfterMidnight)).toBe("2026-12-03");
+  expect(relativeDay("2026-12-03", justAfterMidnight)).toBe("Today");
+  expect(relativeDay("2026-12-04", justAfterMidnight)).toBe("Tomorrow");
+  expect(relativeDay("2026-12-02", justAfterMidnight)).toBeNull(); // an older forecast
+
+  // 11:30 pm IST on 2 December: the 7 pm run's forecast for the 3rd is "Tomorrow"
+  const lateEvening = new Date("2026-12-02T18:00:00Z");
+  expect(relativeDay("2026-12-03", lateEvening)).toBe("Tomorrow");
+});
+
+test("month and year boundaries", () => {
+  expect(relativeDay("2027-01-01", new Date("2026-12-31T10:00:00Z"))).toBe("Tomorrow");
+  expect(relativeDay("2026-12-01", new Date("2026-11-30T10:00:00Z"))).toBe("Tomorrow");
 });
