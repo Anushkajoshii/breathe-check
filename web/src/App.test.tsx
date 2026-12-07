@@ -237,3 +237,10 @@ test("after midnight the card says Today, before midnight Tomorrow", async () =>
   expect(await screen.findByText(/Tomorrow in Indore/)).toBeInTheDocument();
   vi.useRealTimers();
 });
+
+test("the page heading doesn't promise a day, so it never clashes with Today or Tomorrow", async () => {
+  mockFetch({ "forecast/index.json": index, "forecast/indore.json": indore, "status.json": status });
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("When is it safest to be outside?");
+  expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent(/tomorrow|today/i);
+});
