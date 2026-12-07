@@ -34,10 +34,10 @@ export function Header({
         </nav>
       </div>
       <div className="intro">
-        <h1>When is it safest to be outside tomorrow?</h1>
+        <h1>When is it safest to be outside?</h1>
         <p className="lede">
           An hour-by-hour PM2.5 forecast for 20 Indian cities, built from government monitors and the weather.
-          Pick your city and find tomorrow's cleanest two hours.
+          Pick your city and find the cleanest two hours.
         </p>
         {cities && city && <CityPicker cities={cities} value={city} onChange={onCity} />}
       </div>
