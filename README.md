@@ -59,16 +59,26 @@ Along the way:
 
 ```mermaid
 flowchart LR
-  A[CPCB stations<br/>via OpenAQ] --> D
-  B[Open-Meteo<br/>weather + forecast] --> D
-  C[NASA FIRMS<br/>crop fires] --> D
-  D[Daily job<br/>GitHub Actions, 7 pm IST] --> E[Clean<br/>dbt + DuckDB]
-  E --> F[Forecast<br/>LightGBM]
-  F --> G[(Hugging Face<br/>public dataset)]
-  G --> H[Web app<br/>Vercel]
-  G --> I[Calendar feeds]
-  E --> J[Analysis<br/>weather-adjusted,<br/>GRAP, Indore]
-  J --> K[Report site<br/>GitHub Pages]
+  A["CPCB stations<br/>via OpenAQ"] --> D
+  B["Open-Meteo<br/>weather + forecast"] --> D
+  C["NASA FIRMS<br/>crop fires"] --> D
+
+  subgraph nightly["Every evening, 7 pm IST: daily.yml"]
+    D["Fetch last 7 days"] --> E["Clean<br/>dbt + DuckDB"]
+    E --> F["Forecast<br/>LightGBM"]
+    F --> L["Calendar feeds<br/>.ics files"]
+  end
+
+  F --> G[("Hugging Face<br/>public dataset")]
+  L --> G
+  G -->|"proxied by Vercel: /data/*"| H["Web app"]
+  G -->|"proxied by Vercel: /calendar/*"| I["Your calendar<br/>Google, Outlook, Apple"]
+
+  subgraph onpush["Run when the analysis changes; site built on push: site.yml"]
+    J["Analysis<br/>weather-adjusted, GRAP, Indore"] --> K["Report site<br/>GitHub Pages"]
+  end
+
+  E -. "clean tables" .-> J
 ```
 
 | Part | What it does | Built with |

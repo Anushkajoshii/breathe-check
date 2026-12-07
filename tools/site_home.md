@@ -35,16 +35,26 @@ On months it never saw, the forecast missed by about 12 µg/m³ an hour, beat si
 
 ```mermaid
 flowchart LR
-  A[CPCB stations<br/>via OpenAQ] --> D
-  B[Open-Meteo<br/>weather + forecast] --> D
-  C[NASA FIRMS<br/>crop fires] --> D
-  D[Daily job<br/>GitHub Actions, 7 pm IST] --> E[Clean with<br/>dbt + DuckDB]
-  E --> F[Forecast<br/>LightGBM]
-  F --> G[(Hugging Face<br/>public dataset)]
-  G --> H[Web app<br/>Vercel]
-  G --> I[Calendar feeds]
-  E --> J[Analysis:<br/>weather-adjusted,<br/>GRAP, Indore]
-  J --> K[This site]
+  A["CPCB stations<br/>via OpenAQ"] --> D
+  B["Open-Meteo<br/>weather + forecast"] --> D
+  C["NASA FIRMS<br/>crop fires"] --> D
+
+  subgraph nightly["Every evening, 7 pm IST: daily.yml"]
+    D["Fetch last 7 days"] --> E["Clean<br/>dbt + DuckDB"]
+    E --> F["Forecast<br/>LightGBM"]
+    F --> L["Calendar feeds<br/>.ics files"]
+  end
+
+  F --> G[("Hugging Face<br/>public dataset")]
+  L --> G
+  G -->|"proxied by Vercel: /data/*"| H["Web app"]
+  G -->|"proxied by Vercel: /calendar/*"| I["Your calendar<br/>Google, Outlook, Apple"]
+
+  subgraph onpush["Run when the analysis changes; site built on push: site.yml"]
+    J["Analysis<br/>weather-adjusted, GRAP, Indore"] --> K["Report site<br/>GitHub Pages"]
+  end
+
+  E -. "clean tables" .-> J
 ```
 
 Everything runs on free tiers, with no server and no cloud bill. Every number on this site comes from code in the [GitHub repo](https://github.com/Anushkajoshii/breathe-check), and anyone can re-run it.
